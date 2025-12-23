@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WISHFUL | Daily Journal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="snow-container"></div>
+    <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+
+    <main class="glass-panel">
+        <header>
+            <h1>WISHFUL</h1>
+            <p class="subtitle">Daily Reflections</p>
+        </header>
+
+        <section id="auth-section">
+            <div id="login-form">
+                <h3 class="auth-header">Welcome Back</h3>
+                <div class="input-wrapper">
+                    <input type="text" id="login-username" placeholder="Username" autocomplete="off">
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="login-password" placeholder="Password">
+                    <i class="fa-solid fa-eye toggle-pass" data-target="login-password"></i>
+                </div>
+                <button id="btn-login" class="btn primary">Sign In</button>
+                <p class="auth-switch">Don't have an account? <span id="link-to-register">Create one</span></p>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <h3 class="auth-header">Create Account</h3>
+                <div class="input-wrapper">
+                    <input type="text" id="reg-username" placeholder="Choose a Username" autocomplete="off">
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="reg-password" placeholder="Password (6+ chars)">
+                    <i class="fa-solid fa-eye toggle-pass" data-target="reg-password"></i>
+                </div>
+                <button id="btn-register" class="btn secondary">Register</button>
+                <p class="auth-switch">Already have an account? <span id="link-to-login">Sign In</span></p>
+            </div>
+        </section>
+
+        <section id="game-section" class="hidden">
+            <div class="status-bar">
+                <div class="user-info">
+                    <span class="label">Welcome,</span>
+                    <span id="display-name" class="highlight-text">...</span>
+                </div>
+                <div class="credits-badge"><span>✦</span> <span id="user-credits">0</span></div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button id="nav-home" class="tab-btn active">Journal</button>
+                <button id="nav-shop" class="tab-btn">Boutique</button>
+                <button id="nav-inventory" class="tab-btn">Collection</button>
+            </nav>
+            
+            <div id="tab-home" class="tab-content fade-in">
+                <div class="wish-container">
+                    <p class="prompt">What do you desire today?</p>
+                    <textarea id="wish-input" rows="3" placeholder="Type your wish here..."></textarea>
+                    
+                    <div class="timer-area hidden" id="timer-area">
+                        <span class="timer-label">Next wish in:</span> <span id="countdown">00:00:00</span>
+                        <p style="font-size: 0.7rem; margin-top:5px; opacity:0.7;">Check the Boutique to reset time.</p>
+                    </div>
+
+                    <button id="btn-send-wish" class="btn primary full-width">Manifest</button>
+                </div>
+            </div>
+
+            <div id="tab-shop" class="tab-content hidden fade-in">
+                <div id="shop-container" class="grid-layout"></div>
+            </div>
+
+            <div id="tab-inventory" class="tab-content hidden fade-in">
+                <div id="inventory-container" class="grid-layout"><p class="empty-state">Collection empty.</p></div>
+            </div>
+            
+            <footer class="app-footer">
+                <button id="btn-logout" class="btn text-only">Sign Out</button>
+            </footer>
+        </section>
+    </main>
+
+    <div id="card-modal" class="modal-overlay hidden">
+        <div class="card-scene">
+            <div class="magic-card" id="magic-card">
+                <div class="card-face card-front">
+                    <div class="sheen"></div>
+                    <div class="card-design">
+                        <i class="fa-solid fa-star card-logo"></i>
+                        <span>WISHFUL</span>
+                    </div>
+                </div>
+                <div class="card-face card-back animated-gradient">
+                    <div class="card-content" id="card-inner-content">
+                        </div>
+                </div>
+            </div>
+            <p class="tap-hint">Tap card to reveal</p>
+            <button id="btn-close-card" class="btn secondary hidden" style="margin-top: 20px; color: white; border-color: rgba(255,255,255,0.3);">Collect</button>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="glass-dialog">
+            <h3 id="confirm-title">Confirm Purchase</h3>
+            <p id="confirm-desc">Are you sure?</p>
+            <div class="dialog-actions">
+                <button id="confirm-no" class="btn secondary">Cancel</button>
+                <button id="confirm-yes" class="btn primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
